@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미니홈피 포트폴리오</title>
+    <style>
+        /* -----------------------------------------
+           [1. BASE SYSTEM & RESET]
+           단색 민트 크림 테마 기반의 싸이월드 레이아웃
+        ----------------------------------------- */
+        :root {
+            --bg-outside: #E2ECE9;  /* 미니홈피 바깥쪽 데스크톱 배경 */
+            --bg-inside: #F4FBF9;   /* 홈피 내부 기본 단색 배경 */
+            --text-main: #1A252C;
+            --text-sub: #5A6B75;
+            --point-mint: #48CBB7;
+            --line-color: #C3DAD4;
+            --transition-fast: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            letter-spacing: -0.3px;
+        }
+
+        body {
+            background-color: var(--bg-outside);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 60px 20px;
+        }
+
+        /* -----------------------------------------
+           [2. HOMPY LAYER OUTLINE]
+        ----------------------------------------- */
+        .hompy-wrapper {
+            position: relative;
+            max-width: 1020px;
+            width: 100%;
+            padding-right: 45px;
+        }
+
+        .hompy-outline {
+            background: #ffffff;
+            border: 1px solid var(--line-color);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
+        }
+
+        .hompy-inline {
+            background-color: var(--bg-inside);
+            border: 1px dashed var(--point-mint);
+            padding: 30px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 35px;
+        }
+
+        /* 상단 헤더 영역 */
+        .hompy-header {
+            grid-column: span 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid var(--line-color);
+            padding-bottom: 12px;
+            margin-bottom: 10px;
+        }
+
+        .visitor-counter {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            font-family: 'Gulim', '굴림', sans-serif;
+        }
+        .visitor-counter .today { color: #FF4A4A; font-weight: bold; }
+        .visitor-counter .total { font-weight: bold; }
+
+        .header-right-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-grow: 1;
+            margin-left: 20px;
+        }
+
+        .hompy-title {
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #0B618A;
+            letter-spacing: -0.5px;
+            word-break: break-all;
+        }
+
+        .hompy-url-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: #83979B;
+        }
+        
+        .hompy-url-bar .url-text {
+            color: #2E81A6;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .hompy-sub-links {
+            font-size: 0.75rem;
+            color: #83979B;
+        }
+        .hompy-sub-links a {
+            color: #557277;
+            text-decoration: none;
+            margin-left: 6px;
+        }
+        .hompy-sub-links a:hover { text-decoration: underline; }
+
+        /* -----------------------------------------
+           [3. LEFT SIDEBAR - PROFILE]
+        ----------------------------------------- */
+        .profile-side {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-photo-box {
+            width: 100%;
+            height: 220px;
+            background-color: #ffffff;
+            border: 1px solid var(--line-color);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 이모지 상태 박스 */
+        .profile-status-emoji {
+            background: #ffffff;
+            border: 1px solid var(--line-color);
+            border-radius: 4px;
+            padding: 6px;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .profile-state-text {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            line-height: 1.8;
+            min-height: 100px;
+            border-bottom: 1px dashed var(--line-color);
+            padding-bottom: 20px;
+        }
+
+        .profile-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            padding-left: 2px;
+        }
+
+        /* -----------------------------------------
+           [4. MAIN CENTER CONTENT]
+        ----------------------------------------- */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 45px;
+            max-height: 580px;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        .main-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .main-content::-webkit-scrollbar-thumb {
+            background: var(--point-mint);
+            border-radius: 3px;
+        }
+
+        .content-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-top: 5px;
+        }
+
+        .section-heading {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--point-mint);
+            border-bottom: 1px solid var(--line-color);
+            padding-bottom: 8px;
+        }
+
+        .info-flat-table {
+            background: #ffffff;
+            border: 1px solid var(--line-color);
+            border-radius: 6px;
+            padding: 20px 25px;
+        }
+        .info-row {
+            display: flex;
+            font-size: 0.9rem;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-row .label { width: 110px; color: var(--text-sub); font-weight: 600; flex-shrink: 0; }
+        .info-row .value { color: var(--text-main); line-height: 1.5; }
+
+        /* 이미지 포함 게시물 Zone (사진첩 프리뷰) */
+        .photo-gallery-zone {
+            background: #ffffff;
+            border: 1px solid var(--line-color);
+            border-radius: 6px;
+            padding: 18px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .gallery-card {
+            background: #fafafa;
+            border: 1px solid #E5ECEB;
+            border-radius: 4px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .gallery-img-box {
+            width: 100%;
+            height: 120px;
+            background-color: var(--bg-outside);
+            border-radius: 3px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-sub);
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: relative;
+        }
+        .gallery-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-fast);
+        }
+        .gallery-card:hover .gallery-img-box img {
+            transform: scale(1.05);
+        }
+        .gallery-text {
+            font-size: 0.8rem;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+        .gallery-date {
+            font-size: 0.75rem;
+            color: var(--point-mint);
+            font-weight: 600;
+        }
+
+        /* 게이지 스펙 섹션 */
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .skill-unit { font-size: 0.9rem; }
+        .skill-meta { display: flex; justify-content: space-between; margin-bottom: 6px; }
+        .skill-track { height: 8px; background: var(--line-color); border-radius: 4px; overflow: hidden; }
+        .skill-fill { height: 100%; background: var(--point-mint); }
+
+        /* 도토리 선물 컴포넌트 */
+        .tori-gift-box {
+            background: #ffffff;
+            border: 1px solid var(--line-color);
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .tori-text h4 { font-size: 0.9rem; color: var(--text-main); margin-bottom: 3px; }
+        .tori-text p { font-size: 0.8rem; color: var(--text-sub); }
+        .tori-btn {
+            background: var(--point-mint);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .tori-btn:hover { background: #38b19e; transform: scale(1.03); }
+
+        /* 실시간 방명록 컴포넌트 */
+        .guestbook-cube {
+            background: #ffffff;
+            border: 1px solid var(--line-color);
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .gb-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg-inside);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px dashed var(--line-color);
+        }
+        .gb-meta-inputs {
+            display: flex;
+            gap: 10px;
+        }
+        .gb-input-name {
+            width: 120px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            border: 1px solid var(--line-color);
+            border-radius: 4px;
+            outline: none;
+        }
+        .gb-input-msg {
+            flex-grow: 1;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            border: 1px solid var(--line-color);
+            border-radius: 4px;
+            outline: none;
+            resize: none;
+            height: 50px;
+        }
+        .gb-submit-btn {
+            align-self: flex-end;
+            background: var(--point-mint);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .gb-submit-btn:hover { background: #38b19e; }
+        
+        /* 작성된 방명록 리스트 스페이스 */
+        .gb-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .gb-card {
+            border: 1px solid #E5ECEB;
+            background: #fafafa;
+            border-radius: 4px;
+            padding: 12px;
+            font-size: 0.85rem;
+        }
+        .gb-card-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--point-mint);
+            font-weight: bold;
+            margin-bottom: 6px;
+            border-bottom: 1px dashed #E5ECEB;
+            padding-bottom: 4px;
+            font-size: 0.8rem;
+        }
+        .gb-card-body {
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        /* BGM 쥬크박스 컨테이너 */
+        .jukebox-container {
+            background: #ffffff;
+            border: 1px solid var(--line-color);
+            border-radius: 6px;
+            padding: 15px 20px;
+        }
+        .bgm-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.05);
+        }
+        .bgm-row:last-child { border-bottom: none; }
+        .bgm-title { color: var(--text-main); display: flex; gap: 8px; align-items: center; }
+        .bgm-title .active-disc { color: var(--point-mint); animation: spin 3s linear infinite; }
+        .bgm-artist { color: var(--text-sub); font-weight: 600; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* 일촌평 구역 */
+        .ilchon-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .ilchon-row {
+            font-size: 0.9rem;
+            border-bottom: 1px dashed var(--line-color);
+            padding-bottom: 10px;
+            line-height: 1.5;
+        }
+        .ilchon-comment { color: var(--text-main); }
+        .ilchon-author { color: var(--point-mint); font-weight: 600; margin-left: 8px; white-space: nowrap; }
+
+        /* -----------------------------------------
+           [5. RIGHT FIXED TABS WITH LINKS]
+        ----------------------------------------- */
+        .right-tabs {
+            position: absolute;
+            right: 11px;
+            top: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 5;
+        }
+
+        .tab-link {
+            background-color: var(--point-mint);
+            color: #ffffff;
+            border: 1px solid var(--line-color);
+            border-left: none;
+            padding: 15px 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-decoration: none;
+            writing-mode: vertical-lr;
+            border-radius: 0 6px 6px 0;
+            width: 32px;
+            text-align: center;
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .tab-link:hover, .tab-link.active {
+            background-color: var(--bg-inside);
+            color: var(--text-main);
+            width: 36px;
+            border-right: 1px solid transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hompy-wrapper">
+         
+        <nav class="right-tabs">
+            <a class="tab-link active" data-target="section-home" onclick="scrollToSection('section-home')">홈</a>
+            <a class="tab-link" data-target="section-about" onclick="scrollToSection('section-about')">프로필</a>
+            <a class="tab-link" data-target="section-skills" onclick="scrollToSection('section-skills')">다이어리</a>
+            <a class="tab-link" data-target="section-guestbook" onclick="scrollToSection('section-guestbook')">방명록</a>
+            <a class="tab-link" data-target="section-favorites" onclick="scrollToSection('section-favorites')">쥬크박스</a>
+        </nav>
+
+        <div class="hompy-outline">
+            <div class="hompy-inline">
+                 
+                <header class="hompy-header">
+                    <div class="visitor-counter">
+                        TODAY <span class="today">1004</span> | TOTAL <span class="total">20180905</span>
+                    </div>
+                    <div class="header-right-box">
+                        <div class="hompy-title">김혜민의 미니홈피 ☘️</div>
+                        <div class="hompy-url-bar">
+                            <span>http://www.cyworld.com/hyemin_sweet</span>
+                            <span class="url-text">복사</span>
+                            <span class="hompy-sub-links">
+                                <a href="#">◀ 뒤로</a> | <a href="#">방명록</a> | <a href="#">즐겨찾기</a>
+                            </span>
+                        </div>
+                    </div>
+                </header>
+
+                <aside class="profile-side">
+                    <div class="profile-photo-box">
+                        <img src="me.jpg" alt="프로필 사진">
+                    </div>
+                    
+                    <div class="profile-status-emoji">
+                        <span>TODAY IS..</span><span>🎧 즐거움 ♪</span>
+                    </div>
+
+                    <div class="profile-state-text">
+                        히히 😊<br><br>
+                        언제나 맑은 분위기와 웃음 가득한 긍정 에너지를 가진 김혜민의 미니 공간입니다. 대화 속에서 가치를 찾고 음악과 여행을 사랑합니다.
+                    </div>
+                    <div class="profile-name">김혜민</div>
+                </aside>
+
+                <main class="main-content" id="content-viewport">
+                     
+                    <div class="content-section" id="section-home">
+                        <h3 class="section-heading">최근 게시물</h3>
+                        <div class="info-flat-table">
+                            <div class="info-row"><div class="label">관심 분야</div><div class="value">음악 (Music / 멜로디 수집 및 장르 디깅)</div></div>
+                            <div class="info-row"><div class="label">취미생활</div><div class="value">편안한 공간에서 좋아하는 노래 감상하기</div></div>
+                            <div class="info-row"><div class="label">나의 강점</div><div class="value">주변을 유쾌하게 만드는 즐거운 수다떨기 💬</div></div>
+                            <div class="info-row"><div class="label">하고 싶은 것</div><div class="value">계획 없이 세계 곳곳으로 자유롭게 여행 떠나기</div></div>
+                        </div>
+
+                        <h3 class="section-heading" style="margin-top: 5px;">최근 사진첩 (Photo)</h3>
+                        <div class="photo-gallery-zone">
+                            <div class="gallery-card">
+                                <div class="gallery-img-box">
+                                    <span style="font-size: 1.8rem;">🎧</span>
+                                </div>
+                                <div class="gallery-text">오늘의 플리 무한재생 중.. 거슬리는 매력에 푹 빠짐 🎵</div>
+                                <div class="gallery-date">2026.06.17</div>
+                            </div>
+                            <div class="gallery-card">
+                                <div class="gallery-img-box">
+                                    <span style="font-size: 1.8rem;">✈️</span>
+                                </div>
+                                <div class="gallery-text">목적지 없이 훌쩍 떠나기 직전! 설레는 하늘 한 컷 ⛅</div>
+                                <div class="gallery-date">2026.06.10</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section" id="section-about">
+                        <h3 class="section-heading">About Me</h3>
+                        <div class="info-flat-table" style="background: rgba(255,255,255,0.6);">
+                            <p style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main);">
+                                안녕하세요! 맑고 밝은 에너지를 소중히 여기는 김혜민입니다. <br>
+                                사람들과 진솔하게 소통하며 영감을 얻고, 매일 일상 속에서 잔잔하게 흘러나오는 멜로디와 함께 행복을 채워갑니다. 언제나 긍정적인 방향성을 잃지 않는 단단함을 지향합니다.
+                            </p>
+                        </div>
+
+                        <div class="tori-gift-box">
+                            <div class="tori-text">
+                                <h4>도토리 선물하기 🌰</h4>
+                                <p>혜민이에게 마음의 도토리를 후원해 보세요!</p>
+                            </div>
+                            <button class="tori-btn" onclick="giftTori()">선물하기</button>
+                        </div>
+                    </div>
+
+                    <div class="content-section" id="section-skills">
+                        <h3 class="section-heading">My Strengths</h3>
+                        <div class="skills-grid">
+                            <div class="skill-unit">
+                                <div class="skill-meta"><span>수다떨기 (커뮤니케이션 및 탁월한 친화력)</span><span>100%</span></div>
+                                <div class="skill-track"><div class="skill-fill" style="width: 100%;"></div></div>
+                            </div>
+                            <div class="skill-unit">
+                                <div class="skill-meta"><span>긍정적 사고방식 (주변을 밝히는 성격)</span><span>95%</span></div>
+                                <div class="skill-track"><div class="skill-fill" style="width: 95%;"></div></div>
+                            </div>
+                            <div class="skill-unit">
+                                <div class="skill-meta"><span>음악 디깅 및 깊이 있는 감상</span><span>90%</span></div>
+                                <div class="skill-track"><div class="skill-fill" style="width: 90%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section" id="section-guestbook">
+                        <h3 class="section-heading">방명록 (Guestbook)</h3>
+                        <div class="guestbook-cube">
+                            <div class="gb-form">
+                                <div class="gb-meta-inputs">
+                                    <input type="text" id="gb-name" class="gb-input-name" placeholder="이름/일촌명">
+                                    <textarea id="gb-message" class="gb-input-msg" placeholder="혜민이에게 흔적 남기기... 🐾"></textarea>
+                                </div>
+                                <button class="gb-submit-btn" onclick="addGuestbook()">등록</button>
+                            </div>
+                            
+                            <div class="gb-list" id="guestbook-list">
+                                <div class="gb-card">
+                                    <div class="gb-card-header">
+                                        <span>No.2 맑음이</span>
+                                        <span>2026.06.17</span>
+                                    </div>
+                                    <div class="gb-card-body">프로필 사진 너무 잘 나왔다!! 미니홈피 완전 추억 돋네 대박나자 화이팅 🍀</div>
+                                </div>
+                                <div class="gb-card">
+                                    <div class="gb-card-header">
+                                        <span>No.1 도토리콜렉터</span>
+                                        <span>2026.06.16</span>
+                                    </div>
+                                    <div class="gb-card-body">안녕하세요! 플리에 있는 킥플립 노래 취향 저격이라 무한 반복 중이에요 ㅎㅎ 종종 놀러올게요!</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section" id="section-favorites">
+                        <h3 class="section-heading">Jukebox (BGM 플레이리스트)</h3>
+                        <div class="jukebox-container">
+                            <div class="bgm-row">
+                                <div class="bgm-title"><span class="active-disc">💿</span> 1. 킥플립 - 네 눈에 거슬리고 싶어</div>
+                                <div class="bgm-artist">재생중</div>
+                            </div>
+                            <div class="bgm-row">
+                                <div class="bgm-title"><span>🎵</span> 2. 에픽하이 - Love Love Love (Feat. 융진)</div>
+                                <div class="bgm-artist">듣기</div>
+                            </div>
+                        </div>
+
+                        <h3 class="section-heading" style="margin-top: 15px;">일촌평</h3>
+                        <div class="ilchon-box">
+                            <div class="ilchon-row"><span class="ilchon-comment">오늘 날씨 되게 맑다! 홈피 구경 왔다가 기분 좋아짐 ㅎㅎ</span><span class="ilchon-author">(친한친구 이동현)</span></div>
+                            <div class="ilchon-row"><span class="ilchon-comment">혜민아 주말에 카페 가서 맛있는 거 먹으러 가자 소통해요~</span><span class="ilchon-author">(미소천사 이미소)</span></div>
+                            <div class="ilchon-row"><span class="ilchon-comment">지난번에 추천해 준 플레이리스트 노래 진짜 다 좋더라 최고!!</span><span class="ilchon-author">(동기 이동화)</span></div>
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const viewport = document.getElementById('content-viewport');
+        const sections = document.querySelectorAll('.content-section');
+        const navLinks = document.querySelectorAll('.tab-link');
+        let isScrolling = false;
+
+        /* 부드러운 스크롤 이동 및 탭 삐걱거림 방지 */
+        function scrollToSection(id) {
+            isScrolling = true;
+            const targetSection = document.getElementById(id);
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-target') === id) {
+                    link.classList.add('active');
+                }
+            });
+
+            viewport.scrollTo({
+                top: targetSection.offsetTop,
+                behavior: 'smooth'
+            });
+
+            setTimeout(() => {
+                isScrolling = false;
+            }, 600);
+        }
+
+        /* 내부 스크롤 메뉴 실시간 연동 */
+        viewport.addEventListener('scroll', () => {
+            if (isScrolling) return;
+
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (viewport.scrollTop >= sectionTop - 50) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-target') === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        /* 실시간 방명록 등록 스크립트 */
+        let gbCount = 3;
+        function addGuestbook() {
+            const nameInput = document.getElementById('gb-name');
+            const msgInput = document.getElementById('gb-message');
+            const listContainer = document.getElementById('guestbook-list');
+
+            if(!nameInput.value.trim() || !msgInput.value.trim()) {
+                alert("이름과 메시지를 모두 입력해주세요! 🐾");
+                return;
+            }
+
+            const today = new Date();
+            const dateStr = today.getFullYear() + '.' + String(today.getMonth() + 1).padStart(2, '0') + '.' + String(today.getDate()).padStart(2, '0');
+
+            // 새 카드 엘리먼트 생성
+            const newCard = document.createElement('div');
+            newCard.className = 'gb-card';
+            newCard.innerHTML = `
+                <div class="gb-card-header">
+                    <span>No.${gbCount++} ${escapeHtml(nameInput.value)}</span>
+                    <span>${dateStr}</span>
+                </div>
+                <div class="gb-card-body">${escapeHtml(msgInput.value)}</div>
+            `;
+
+            // 가장 위쪽에 배치
+            listContainer.insertBefore(newCard, listContainer.firstChild);
+
+            // 인풋 초기화
+            nameInput.value = "";
+            msgInput.value = "";
+        }
+
+        // XSS 방지 특수문자 치환 함수
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        /* 도토리 후원하기 효과 */
+        function giftTori() {
+            alert("🌰 도토리 10개가 성공적으로 전송되었습니다! 일촌 스킨 구매에 보탬이 됩니다.");
+        }
+    </script>
+</body>
+</html>
